@@ -3,7 +3,6 @@ import Card from "./Card/index.astro";
 import Button from "./Button.astro";
 import { LINKS } from "../lib/constants";
 import { Icon } from 'astro-icon/components'
-import Tooltip from "./Tooltip/index";
 import { Image } from "astro:assets";
 ---
 
@@ -13,7 +12,7 @@ import { Image } from "astro:assets";
       <div class="flex flex-col h-full">
         <h6 class="text-sm font-light m-0 text-gray-500">welcome</h6>
         <p class="m-0 font-light text-xl">
-          Welcome, I'm <b class="font-bold">Bola Ojewale</b>, a Cyber Security Engineer 
+          Hello, I'm <b class="font-bold">Bola Ojewale</b>, a Cyber Security Engineer 
           passionate about learning, threat detection, security automation, and cool projects.
         </p>
       </div>
@@ -37,26 +36,7 @@ import { Image } from "astro:assets";
             <span class="sr-only">Dribble Profile</span>
           </Button>
         </a>
-        <Tooltip client:visible>
-          <Button aria-label="easter egg btn">
-            <Icon class="h-6" name="ri:emotion-laugh-line" />
-            <span class="sr-only">Easter egg button</span>
-          </Button>
-        </Tooltip>
         -->
-        <a aria-label="twitter profile" href={LINKS.twitter} target="_blank">
-          <Button aria-label="twitter profile">
-            <Icon class="h-6" name="ri:twitter-fill" />
-            <span class="sr-only">Twitter Profile</span>
-          </Button>
-        </a>
-        <Button aria-label="book a call" data-cal-link="ladvace">
-          <span
-            data-umami-event="Book a call"
-            data-cal-link="ladvace"
-            class="font-bold whitespace-nowrap">Book a call</span
-          >
-        </Button>
       </div>
     </div>
     <Image
