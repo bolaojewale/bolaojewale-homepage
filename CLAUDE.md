@@ -11,21 +11,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture Overview
 
-This is a bento-style portfolio website built with Astro SSR (server-side rendering) and deployed to Cloudflare.
+This is a bento-style portfolio website built with Astro as a fully static site and deployed to Cloudflare Pages.
 
 ### Key Configuration
-- **Deployment**: Cloudflare adapter (`@astrojs/cloudflare`) with SSR (`output: 'server'`)
+- **Deployment**: Static output (`pnpm build` writes to `dist`), no adapter; see `TODO.md` for the open question of moving to a Worker
+- **Tooling**: pnpm 12 (pinned via `packageManager`), Node 24 (`.nvmrc`)
 - **Site URL**: https://bolaojewale.com/
-- **Image Service**: Uses `compile` service (not sharp) for Cloudflare compatibility
 - **External Blog**: Links to https://cybergardener.com for blog content
 
-### Multi-Framework Setup
-This project uses multiple frontend frameworks simultaneously:
-- **Astro**: Primary framework for pages and layouts
-- **SolidJS** (`@astrojs/solid-js`): Used for interactive components (e.g., Globe.tsx, Tooltip)
-- **Svelte** (`@astrojs/svelte`): Used for scroll animations and SVG components (e.g., scroll-1.svelte)
-
-Components can be Astro (.astro), SolidJS (.tsx), or Svelte (.svelte) files.
+### Frameworks
+Astro components (.astro) only. No UI framework integrations (SolidJS, Svelte) are installed.
 
 ### UnoCSS Theming
 - Custom color palette defined in `uno.config.ts`:
@@ -43,8 +38,7 @@ Components can be Astro (.astro), SolidJS (.tsx), or Svelte (.svelte) files.
 - **Linting**: ESLint enforces `no-unused-vars` (warn), `no-undef` (error), `no-console` (warn)
 
 ## Project Structure
-- `/src/components`: UI components (Card system, ContactsCard, IntroCard, MyStack, AboutMe, Now, Tooltip)
-- `/src/components/playground`: Experimental/interactive components (Rive animations, scroll effects with Svelte)
+- `/src/components`: UI components (Card system, ContactsCard, IntroCard, MyStack, AboutMe, Now)
 - `/src/layouts`:
   - `BasicLayout.astro`: Base layout with SEO, meta tags, and structured data (Person schema)
   - `Layout.astro`: Main layout with loader animation
