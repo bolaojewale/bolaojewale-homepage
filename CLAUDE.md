@@ -17,7 +17,7 @@ This is a bento-style portfolio website built with Astro as a fully static site 
 - **Deployment**: Static output (`pnpm build` writes to `dist`), no adapter; see `TODO.md` for the open question of moving to a Worker
 - **Tooling**: pnpm 12 (pinned via `packageManager`), Node 24 (`.nvmrc`)
 - **Site URL**: https://bolaojewale.com/
-- **External Blog**: Links to https://cybergardener.com for blog content
+- **Blog**: Lives in this site at `/blog`, written as Markdown files in `src/content/blog`
 
 ### Frameworks
 Astro components (.astro) only. No UI framework integrations (SolidJS, Svelte) are installed.
@@ -42,12 +42,21 @@ Astro components (.astro) only. No UI framework integrations (SolidJS, Svelte) a
 - `/src/layouts`:
   - `BasicLayout.astro`: Base layout with SEO, meta tags, and structured data (Person schema)
   - `Layout.astro`: Main layout with loader animation
-- `/src/pages`: Route definitions (index, resume)
+- `/src/pages`: Route definitions (index, resume, blog, rss.xml)
+- `/src/content/blog`: Blog posts (Markdown)
 - `/src/lib`:
   - `constants.ts`: Social links (LINKS object) and animations
   - `helpers.ts`: Utility functions
+  - `blog.ts`: Post loading, draft filtering, URLs, reading time
 
 ## Important Notes
 - Personal info in `constants.ts` (LINKS), `BasicLayout.astro` (schema), and `astro.config.mjs` (site URL) should be customized for the owner
 - SEO metadata and structured data use schema.org Person schema
-- Blog card on homepage links to external blog at https://cybergardener.com
+- Blog card on homepage links to `/blog`
+
+## Blog
+- One Markdown file per post in `src/content/blog`; the file name is the URL slug. Copy `_template.md` to start (files starting with `_` are ignored)
+- Frontmatter (schema in `src/content.config.ts`): `title`, `description`, `pubDate`, optional `updatedDate`, `tags`, `draft`
+- `draft: true` posts show in `pnpm dev` and on Cloudflare Pages preview branches (e.g. `dev`), never on `main`; the logic is in `src/lib/blog.ts`
+- Pages: `src/pages/blog/index.astro` (featured latest post + list + topics), `src/pages/blog/[id].astro` (post, with Markdown styles), `src/pages/blog/tags/[tag].astro`, `src/pages/rss.xml.ts`
+- Blog pages use `BasicLayout` with `centered={false}` (no loader animation)

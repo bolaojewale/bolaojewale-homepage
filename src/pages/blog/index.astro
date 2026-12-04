@@ -1,0 +1,92 @@
+---
+import { Icon } from "astro-icon/components";
+import BlogHeader from "../../components/Blog/BlogHeader.astro";
+import PostRow from "../../components/Blog/PostRow.astro";
+import Tag from "../../components/Blog/Tag.astro";
+import BasicLayout from "../../layouts/BasicLayout.astro";
+import { getPosts, getTags, postUrl, readingTime } from "../../lib/blog";
+import { formatDate } from "../../lib/helpers";
+
+const posts = await getPosts();
+const [latest, ...older] = posts;
+const tags = getTags(posts);
+const cardClasses =
+  "bg-darkslate-500 border border-darkslate-100 rounded-lg shadow-lg";
+---
+
+<BasicLayout
+  centered={false}
+  description="Articles by Bola Ojewale on cybersecurity, threat detection, and security automation."
+  title="Blog | Bola Ojewale"
+>
+  <main
+    class="text-white w-full max-w-4xl p-4 md:p-6 flex flex-col gap-3 md:gap-4"
+  >
+    <BlogHeader
+      backHref="/"
+      backLabel="Home"
+      description="Notes on cybersecurity, threat detection, and security automation."
+      title="Blog"
+    />
+
+    {
+      latest ? (
+        <a
+          class={`group block p-6 no-underline text-white border-primary-500 ${cardClasses}`}
+          href={postUrl(latest)}
+        >
+          <Icon
+            class="h-6 w-6 float-right text-primary-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform ease-in-out duration-100"
+            name="ri:arrow-right-up-line"
+          />
+          <p class="text-sm text-gray-400 m-0">
+            Latest · {formatDate(latest.data.pubDate)} ·{" "}
+            {readingTime(latest.body)}
+            {latest.data.draft && " · Draft"}
+          </p>
+          <h2 class="text-3xl font-bold m-0 mt-1">{latest.data.title}</h2>
+          <p class="text-gray-400 m-0 mt-2">{latest.data.description}</p>
+          <p class="flex flex-wrap gap-1 m-0 mt-3">
+            {latest.data.tags.map((tag) => <Tag tag={tag} />)}
+          </p>
+        </a>
+      ) : (
+        <div class={`p-6 ${cardClasses}`}>
+          <h2 class="text-xl font-bold m-0">First post coming soon</h2>
+          <p class="text-gray-400 m-0 mt-2">Nothing published yet.</p>
+        </div>
+      )
+    }
+
+    <div class="grid gap-3 md:grid-cols-4 md:gap-4 items-start">
+      {
+        older.length > 0 && (
+          <section class={`px-6 py-2 md:col-span-3 ${cardClasses}`}>
+            {older.map((post) => <PostRow post={post} />)}
+          </section>
+        )
+      }
+      <aside
+        class={`p-6 ${older.length > 0 ? "md:col-span-1" : "md:col-span-4"} ${cardClasses}`}
+      >
+        {
+          tags.length > 0 && (
+            <>
+              <h2 class="text-sm font-normal text-gray-400 m-0">Topics</h2>
+              <p class="flex flex-wrap gap-1 m-0 mt-2 mb-4">
+                {tags.map((tag) => <Tag link tag={tag} />)}
+              </p>
+            </>
+          )
+        }
+        <a
+          class="inline-flex items-center gap-1 text-sm text-gray-400 no-underline hover:text-primary-400"
+          href="/rss.xml"
+        >
+          <Icon class="h-4 w-4" name="ri:rss-line" />
+          RSS
+        </a>
+      </aside>
+    </div>
+  </main>
+</BasicLayout>
