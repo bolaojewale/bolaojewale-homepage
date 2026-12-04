@@ -3,7 +3,6 @@ import Card from "./Card/index.astro";
 import Button from "./Button.astro";
 import { LINKS } from "../lib/constants";
 import { Icon } from 'astro-icon/components'
-import Tooltip from "./Tooltip/index";
 import { Image } from "astro:assets";
 ---
 
@@ -37,12 +36,6 @@ import { Image } from "astro:assets";
             <span class="sr-only">Dribble Profile</span>
           </Button>
         </a>
-        <Tooltip client:visible>
-          <Button aria-label="easter egg btn">
-            <Icon class="h-6" name="ri:emotion-laugh-line" />
-            <span class="sr-only">Easter egg button</span>
-          </Button>
-        </Tooltip>
         -->
       </div>
     </div>

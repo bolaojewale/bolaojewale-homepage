@@ -84,7 +84,7 @@ import Now from "../components/Now.astro";
         const estToday = new Date(estTime.getFullYear(), estTime.getMonth(), estTime.getDate());
         const incidentDay = new Date(lastIncidentDate.getFullYear(), lastIncidentDate.getMonth(), lastIncidentDate.getDate());
 
-        const diffTime = estToday - incidentDay;
+        const diffTime = estToday.getTime() - incidentDay.getTime();
         const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
         return diffDays;
@@ -111,7 +111,7 @@ import Now from "../components/Now.astro";
         tomorrow.setDate(tomorrow.getDate() + 1);
         tomorrow.setHours(0, 0, 0, 0);
 
-        const msUntilMidnight = tomorrow - estTime;
+        const msUntilMidnight = tomorrow.getTime() - estTime.getTime();
 
         setTimeout(() => {
           updateCounter();
