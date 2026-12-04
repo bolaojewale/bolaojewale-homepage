@@ -1,0 +1,30 @@
+---
+import { postUrl, type Post } from "../../lib/blog";
+import { formatShortDate } from "../../lib/helpers";
+import Tag from "./Tag.astro";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+---
+
+<a
+  class="group flex items-baseline gap-4 py-3 border-t border-darkslate-100 first:border-t-0 no-underline text-white"
+  href={postUrl(post)}
+>
+  <time
+    class="font-mono text-xs text-gray-500 w-24 shrink-0"
+    datetime={post.data.pubDate.toISOString()}
+  >
+    {formatShortDate(post.data.pubDate)}
+  </time>
+  <span class="flex-1 group-hover:text-primary-400">
+    {post.data.title}
+    {post.data.draft && <span class="text-xs text-gray-500 ml-2">Draft</span>}
+  </span>
+  <span class="hidden sm:flex gap-1">
+    {post.data.tags.map((tag) => <Tag tag={tag} />)}
+  </span>
+</a>

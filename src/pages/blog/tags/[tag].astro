@@ -1,0 +1,43 @@
+---
+import BlogHeader from "../../../components/Blog/BlogHeader.astro";
+import PostRow from "../../../components/Blog/PostRow.astro";
+import BasicLayout from "../../../layouts/BasicLayout.astro";
+import { getPosts, getTags, type Post } from "../../../lib/blog";
+
+interface Props {
+  posts: Post[];
+}
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return getTags(posts).map((tag) => ({
+    params: { tag },
+    props: { posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<BasicLayout
+  centered={false}
+  description={`Articles by Bola Ojewale tagged ${tag}.`}
+  title={`${tag} | Blog | Bola Ojewale`}
+>
+  <main
+    class="text-white w-full max-w-4xl p-4 md:p-6 flex flex-col gap-3 md:gap-4"
+  >
+    <BlogHeader
+      backHref="/blog/"
+      backLabel="All posts"
+      description={`${posts.length} ${posts.length === 1 ? "post" : "posts"}`}
+      title={`Topic: ${tag}`}
+    />
+    <section
+      class="px-6 py-2 bg-darkslate-500 border border-darkslate-100 rounded-lg shadow-lg"
+    >
+      {posts.map((post) => <PostRow post={post} />)}
+    </section>
+  </main>
+</BasicLayout>
