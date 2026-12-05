@@ -1,0 +1,166 @@
+---
+import { render } from "astro:content";
+import BlogHeader from "../../components/Blog/BlogHeader.astro";
+import Tag from "../../components/Blog/Tag.astro";
+import BasicLayout from "../../layouts/BasicLayout.astro";
+import { getPosts, readingTime, type Post } from "../../lib/blog";
+import { formatDate } from "../../lib/helpers";
+
+interface Props {
+  post: Post;
+}
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BasicLayout
+  centered={false}
+  description={post.data.description}
+  title={`${post.data.title} | Bola Ojewale`}
+>
+  <main
+    class="text-white w-full max-w-3xl p-4 md:p-6 flex flex-col gap-3 md:gap-4"
+  >
+    <BlogHeader backHref="/blog/" backLabel="All posts" title={post.data.title} />
+    <p class="text-sm text-gray-400 m-0">
+      <time datetime={post.data.pubDate.toISOString()}>
+        {formatDate(post.data.pubDate)}
+      </time>
+      · {readingTime(post.body)}
+      {post.data.updatedDate && ` · Updated ${formatDate(post.data.updatedDate)}`}
+      {post.data.draft && " · Draft"}
+    </p>
+    <p class="flex flex-wrap gap-1 m-0">
+      {post.data.tags.map((tag) => <Tag link tag={tag} />)}
+    </p>
+    <article
+      class="post-body bg-darkslate-500 border border-darkslate-100 rounded-lg shadow-lg p-6 md:p-8"
+    >
+      <Content />
+    </article>
+  </main>
+</BasicLayout>
+
+<style is:global>
+  /* Rendered Markdown has no classes, so it is styled here by element.
+     Colours match the darkslate / primary / gray scales in uno.config.ts */
+  .post-body {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: #e5e5e5;
+    overflow-wrap: break-word;
+  }
+  .post-body > :first-child {
+    margin-top: 0;
+  }
+  .post-body > :last-child {
+    margin-bottom: 0;
+  }
+  .post-body h2,
+  .post-body h3,
+  .post-body h4 {
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 2em 0 0.5em;
+  }
+  .post-body h2 {
+    font-size: 1.6rem;
+  }
+  .post-body h3 {
+    font-size: 1.3rem;
+  }
+  .post-body h4 {
+    font-size: 1.1rem;
+  }
+  .post-body p,
+  .post-body ul,
+  .post-body ol,
+  .post-body pre,
+  .post-body blockquote,
+  .post-body table,
+  .post-body img {
+    margin: 0 0 1.25em;
+  }
+  .post-body ul,
+  .post-body ol {
+    padding-left: 1.5em;
+  }
+  .post-body ul {
+    list-style: disc;
+  }
+  .post-body ol {
+    list-style: decimal;
+  }
+  .post-body li {
+    margin: 0.25em 0;
+  }
+  .post-body li::marker {
+    color: #22c55e;
+  }
+  .post-body a {
+    color: #4ade80;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .post-body a:hover {
+    color: #86efac;
+  }
+  .post-body strong {
+    color: #fff;
+  }
+  .post-body blockquote {
+    border-left: 3px solid #22c55e;
+    padding-left: 1em;
+    color: #a3a3a3;
+  }
+  .post-body :not(pre) > code {
+    background: #262626;
+    border-radius: 4px;
+    padding: 0.15em 0.4em;
+    font-size: 0.9em;
+  }
+  .post-body pre {
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 1em;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #404040 transparent;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .post-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .post-body hr {
+    border: 0;
+    border-top: 1px solid #2c2c2c;
+    margin: 2em 0;
+  }
+  .post-body table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .post-body th,
+  .post-body td {
+    border: 1px solid #2c2c2c;
+    padding: 0.4em 0.8em;
+    text-align: left;
+  }
+  .post-body th {
+    color: #fff;
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import { tagUrl } from "../../lib/blog";
+
+interface Props {
+  tag: string;
+  link?: boolean;
+}
+
+const { tag, link = false } = Astro.props;
+const classes =
+  "inline-block text-xs text-primary-300 border border-primary-800 rounded-full px-2 py-0.5 no-underline";
+---
+
+{
+  link ? (
+    <a class={`${classes} hover:border-primary-500`} href={tagUrl(tag)}>
+      {tag}
+    </a>
+  ) : (
+    <span class={classes}>{tag}</span>
+  )
+}
