@@ -1,0 +1,29 @@
+version: 2
+
+updates:
+  # npm packages (installed with pnpm). Minor and patch updates arrive as one
+  # grouped pull request a week; each major update gets its own.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # Wait a few days after a release before proposing it
+    cooldown:
+      default-days: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # The actions used in .github/workflows, which are pinned to commit hashes
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
