@@ -21,7 +21,6 @@
     "@iconify-json/ri": "^1.2.10",
     "astro": "^7.4.14",
     "astro-icon": "^1.2.0",
-    "astro-robots-txt": "^1.0.0",
     "motion": "^14.14.0"
   },
   "devDependencies": {
