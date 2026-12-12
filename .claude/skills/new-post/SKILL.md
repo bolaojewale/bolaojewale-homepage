@@ -30,8 +30,14 @@ provides, then get it in front of them as a draft.
   with a language (`bash`, `python`, `yaml`).
 - Do not rewrite, tighten or "improve" the prose. This is a personal blog and
   the voice is the point.
-- Do not fix spelling or grammar silently. List what you spotted, with the
-  suggested fix, and apply only what the author approves.
+- Fix typos as you go: misspellings, missing or doubled words, stray or
+  missing punctuation, and wrong-word slips where the intended word is
+  obvious ("Sit bank" for "Sit back"). Keep a list of every fix, as
+  written and as changed, and give it to the author in your report.
+- A fix must not change meaning, tone or word choice. Leave slang, sentence
+  fragments, informal phrasing and deliberate emphasis alone. If you are not
+  sure what the author meant, do not change it: put it in the report as a
+  question instead.
 
 ## 3. Fill in the frontmatter
 
@@ -77,6 +83,7 @@ draft: true
 4. When they approve, set `draft: false`, push, wait for CI, and merge only
    on their say-so.
 
-Report back: the file path, the description and tags you chose, the list of
-possible typos, and anything you could not carry over (images, tables from
-Word).
+Report back: the file path, the description and tags you chose, a table of
+every typo you fixed (as written, as changed), any wording you were unsure
+about and left alone, and anything you could not carry over (images, tables
+from Word).
