@@ -60,3 +60,4 @@ Astro components (.astro) only. No UI framework integrations (SolidJS, Svelte) a
 - `draft: true` posts show in `pnpm dev` and on Cloudflare Pages preview branches (e.g. `dev`), never on `main`; the logic is in `src/lib/blog.ts`
 - Pages: `src/pages/blog/index.astro` (featured latest post + list + topics), `src/pages/blog/[id].astro` (post, with Markdown styles), `src/pages/blog/tags/[tag].astro`, `src/pages/rss.xml.ts`
 - Blog pages use `BasicLayout` with `centered={false}` (no loader animation)
+- To turn pasted text or a Word/Markdown file into a post, use the `new-post` skill in `.claude/skills/new-post`
