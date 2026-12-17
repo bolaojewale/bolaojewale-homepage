@@ -58,7 +58,7 @@ import Now from "../components/Now.astro";
           <p class="text-4xl font-bold text-primary-500" id="incident-counter">0</p>
         </div>
         <p class="text-xs">
-          © 2025 · Forked with ♥️ by Bola Ojewale using
+          © <span id="footer-year">{new Date().getFullYear()}</span> · Forked with ♥️ by Bola Ojewale using
           <a
             class="text-red-500"
             href="https://astro.build/"
@@ -71,8 +71,13 @@ import Now from "../components/Now.astro";
       </div>
     </Card>
     <script>
-      // Set your last incident date here (YYYY-MM-DD)
-      const lastIncidentDate = new Date('2024-01-01');
+      // Keep the footer year current between deploys
+      const footerYear = document.getElementById('footer-year');
+      if (footerYear) footerYear.textContent = new Date().getFullYear().toString();
+
+      // Set your last incident date here (year, month 1-12, day).
+      // Built from parts so it isn't parsed as UTC and shifted a day in US time zones.
+      const lastIncidentDate = new Date(2024, 1 - 1, 1);
 
       function calculateDaysSinceIncident() {
         const now = new Date();
