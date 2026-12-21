@@ -1,0 +1,6 @@
+# Keep the Cloudflare Pages URLs out of search results; bolaojewale.com is the canonical site.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
