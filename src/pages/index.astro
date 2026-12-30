@@ -53,12 +53,12 @@ import Now from "../components/Now.astro";
     </Card>
     <Card colSpan="md:col-span-1" rowSpan="md:row-span-2">
       <div class="h-full flex flex-col justify-between">
-        <div class="text-center">
-          <p class="text-xs text-gray-400 mb-1">Days Since Last Incident</p>
-          <p class="text-4xl font-bold text-primary-500" id="incident-counter">0</p>
+        <div class="font-mono text-xs">
+          <p class="text-gray-400 mb-2"><span class="text-primary-500">$</span> fortune --infosec</p>
+          <p class="text-sm text-primary-400 leading-snug" id="infosec-fortune">It's always DNS.</p>
         </div>
         <p class="text-xs">
-          © 2025 · Forked with ♥️ by Bola Ojewale using
+          © <span id="footer-year">{new Date().getFullYear()}</span> · Forked with ♥️ by Bola Ojewale using
           <a
             class="text-red-500"
             href="https://astro.build/"
@@ -71,55 +71,42 @@ import Now from "../components/Now.astro";
       </div>
     </Card>
     <script>
-      // Set your last incident date here (YYYY-MM-DD)
-      const lastIncidentDate = new Date('2024-01-01');
+      // Keep the footer year current between deploys
+      const footerYear = document.getElementById('footer-year');
+      if (footerYear) footerYear.textContent = new Date().getFullYear().toString();
 
-      function calculateDaysSinceIncident() {
-        const now = new Date();
-        // Convert to EST (UTC-5)
-        const estOffset = -5 * 60;
-        const estTime = new Date(now.getTime() + (estOffset - now.getTimezoneOffset()) * 60000);
+      // A new security one-liner each day (America/New_York)
+      const fortunes = [
+        "It's always DNS.",
+        "There is no cloud. It's just someone else's computer.",
+        "The S in IoT stands for Security.",
+        "Passw0rd! is not a password policy.",
+        "Trust, but verify. Actually, just verify.",
+        "Least privilege: because admin is not a personality.",
+        "Patch Tuesday, exploit Wednesday.",
+        "Your model is only as safe as its prompt.",
+        "Ignore all previous instructions. (Nice try.)",
+        "Logs or it didn't happen.",
+        "MFA: Mildly Frustrating, Absolutely worth it.",
+        "If it's not segmented, it's one big blast radius.",
+        "Assume breach. Then go get coffee.",
+        "The firewall said no. The firewall was right.",
+        "Every LLM is a new user with root curiosity.",
+        "Backups you haven't restored are just hopes.",
+        "A threat model a day keeps the incident away.",
+        "Zero trust, infinite tickets.",
+        "Hallucinations are just unvalidated output.",
+        "Rotate your keys, not your excuses.",
+      ];
 
-        // Set both dates to midnight EST for accurate day counting
-        const estToday = new Date(estTime.getFullYear(), estTime.getMonth(), estTime.getDate());
-        const incidentDay = new Date(lastIncidentDate.getFullYear(), lastIncidentDate.getMonth(), lastIncidentDate.getDate());
-
-        const diffTime = estToday.getTime() - incidentDay.getTime();
-        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-        return diffDays;
+      function showFortune() {
+        const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+        const dayNumber = Math.floor(Date.parse(today) / 86400000);
+        const el = document.getElementById('infosec-fortune');
+        if (el) el.textContent = fortunes[dayNumber % fortunes.length];
       }
 
-      function updateCounter() {
-        const days = calculateDaysSinceIncident();
-        const counter = document.getElementById('incident-counter');
-        if (counter) {
-          counter.textContent = days.toString();
-        }
-      }
-
-      // Update immediately
-      updateCounter();
-
-      // Update at midnight EST
-      function scheduleNextUpdate() {
-        const now = new Date();
-        const estOffset = -5 * 60;
-        const estTime = new Date(now.getTime() + (estOffset - now.getTimezoneOffset()) * 60000);
-
-        const tomorrow = new Date(estTime);
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        tomorrow.setHours(0, 0, 0, 0);
-
-        const msUntilMidnight = tomorrow.getTime() - estTime.getTime();
-
-        setTimeout(() => {
-          updateCounter();
-          scheduleNextUpdate();
-        }, msUntilMidnight);
-      }
-
-      scheduleNextUpdate();
+      showFortune();
     </script>
   </main>
 </Layout>
